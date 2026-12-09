@@ -1,0 +1,102 @@
+/* ---------- Page background ---------- */
+* {
+  box-sizing: border-box; /* padding and border are included in element size */
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;               /* flexbox centers the game container... */
+  justify-content: center;     /* ...horizontally */
+  align-items: center;         /* ...and vertically */
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #6a11cb, #2575fc, #00c6a7);
+  padding: 16px;
+}
+
+/* ---------- Game container ---------- */
+.game {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  width: 100%;
+  max-width: 400px;            /* never wider than 400px on desktop */
+}
+
+h1 {
+  margin: 0 0 8px;
+  color: #2d2a4a;
+}
+
+.status {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #555;
+  min-height: 1.6em;           /* keeps layout steady when text changes */
+  margin: 0 0 20px;
+}
+
+/* ---------- Board ---------- */
+.board {
+  display: grid;                          /* grid layout for rows and columns */
+  grid-template-columns: repeat(3, 1fr);  /* 3 equal columns */
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;                    /* makes every cell a perfect square */
+  font-size: clamp(2.5rem, 12vw, 4rem);   /* big text that shrinks on small screens */
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  background: #eef1ff;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+/* Hover effect (only on empty cells) */
+.cell:hover:not(:disabled) {
+  background: #dce2ff;
+  transform: scale(1.05);
+}
+
+/* Different colors for X and O */
+.cell.x {
+  color: #e63946;   /* red */
+}
+
+.cell.o {
+  color: #1d7ee8;   /* blue */
+}
+
+/* Filled cells can't be clicked */
+.cell:disabled {
+  cursor: not-allowed;
+}
+
+/* Winning cells are highlighted */
+.cell.winner {
+  background: #ffe066;
+  transform: scale(1.08);
+}
+
+/* ---------- Restart button ---------- */
+.restart {
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #6a11cb;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.restart:hover {
+  background: #4f0d9b;
+  transform: translateY(-2px);
+}
